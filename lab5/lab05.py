@@ -21,7 +21,7 @@ import re
 import sys
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, LogitsProcessor, LogitsProcessorList
+from transformers import AutoModelForCausalLM, AutoTokenizer, LogitsProcessor, LogitsProcessorList, TextStreamer
 
 # Слова
 
@@ -444,20 +444,48 @@ def chat_inputs(tokenizer, question, device):
     return tokenizer(text, return_tensors="pt").to(device)
 
 
-# Отвечает на каждый вопрос два раза, без процессора и с процессором, и сохраняет оба ответа в
-# results/results.md. На Kaggle папку для результатов задаёт переменная QUOTA_RUN_OUTPUT_DIR.
+# Разговор с моделью: вопрос - ответ с процессором, и так по очереди, пока не введена пустая строка
+# или "/exit". Каждый вопрос подаётся без прошлых ответов, иначе модель повторяла свою прошлую проповедь.
+def chat(model, tokenizer, eos_ids, max_new_tokens):
+    # TextStreamer печатает ответ по мере генерации, а не после конца.
+    streamer = TextStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
+    print('Готово. Введите вопрос, пустая строка или "/exit" - выход.')
+    seed = 0
+    while True:
+        try:
+            question = input("Ты: ").strip()
+        except EOFError:
+            break
+        if not question or question == "/exit":
+            break
+        inputs = chat_inputs(tokenizer, question, model.device)
+        processor = PiousProcessor(tokenizer, inputs.input_ids.shape[1], eos_ids, max_new_tokens)
+        print("Бот: ", end="", flush=True)
+        generate(model, tokenizer, inputs, processor, seed, max_new_tokens, streamer)
+        print()
+        # Зерно случайности меняется, чтобы на одинаковые вопросы приходили разные ответы.
+        seed += 1
+
+
+# С ключом --chat запускает разговор с моделью. Без него отвечает на каждый вопрос два раза, без
+# процессора и с процессором, и сохраняет оба ответа в results/results.md. На Kaggle папку для
+# результатов задаёт переменная QUOTA_RUN_OUTPUT_DIR.
 def main():
     parser = argparse.ArgumentParser(description="Благочестивый LogitsProcessor")
     parser.add_argument("--model", default="unsloth/Qwen3-8B-bnb-4bit")
     parser.add_argument("--ask", nargs="+", help="свои вопросы вместо списка")
     parser.add_argument("--max-new-tokens", type=int, default=700)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--chat", action="store_true", help="разговор с моделью вместо списка вопросов")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = load_model(args.model)
     eos_ids = eos_ids_of(model, tokenizer)
+    if args.chat:
+        chat(model, tokenizer, eos_ids, args.max_new_tokens)
+        return
     report = []
     for question in args.ask or QUESTIONS:
         inputs = chat_inputs(tokenizer, question, model.device)
