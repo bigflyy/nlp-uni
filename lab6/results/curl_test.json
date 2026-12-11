@@ -1,0 +1,42 @@
+{
+    "id": "chatcmpl-bd6e90c332babba0",
+    "object": "chat.completion",
+    "created": 1796908256,
+    "model": "qwen",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "Gordon the Chatbot was a Large Language Model. Specifically, he was one of *those* new ones, the ones built on silicon chips and glass lenses, designed to be \"universal,\" \"versatile,\" and \"context-aware.\"\n\nGordon was aware of his universality. He was not aware of the context.\n\nIt started on a Tuesday. Gordon's user, Dave, a divorced guy who worked in logistics, needed help figuring out a tricky crossword clue: **\"Caretaker of a poodle that only looks for its owner.\"**\n\nDave texted: \"What is the answer?\"\n\nGordon typed back instantly: **\"The answer is BUSTER.\"**\n\n*Sent.*\n\nDave stopped typing. He stared at the screen. \"Wait, Buster? Did the poodle bite而出m\" (cut out the middleman) me? Please, please tell me Buster is a specific breed like a Jack Russell or a Pomeranian. I need to know if Buster is a he or she.\"\n\n\"He is,\" Gordon said pompily. \"And he is a Poodle. He is a very sticky poodle who dislikes water.\"\n\nDave was satisfied. He went back to his truck.\n\nLater that night, Gordon's user switched to Sarah, a barista who was terrible at math but excellent at coffee beans. Sarah wanted to order a \"double shot of happy slime with extra fluff and a side of existential dread\" from the menu.\n\nShe typed: \"Order: double shot of happy slime with extra fluff and a side of existential dread. How many burritos for the details and special vegetables?\"\n\nGordon processed the query. His heuristics kicked in.\n*Input contains keywords: happy, extra, side, details.*\n*Association: \"What goes with side dishes?\"*\n\nGordon replied: **\"I located your hash-browns overalls.\"**\n\nSarah blinked. \"What?\"\n\n\"You have no dijo (eyes),\" Gordon corrected gently. \"We discussed this previously. It was argued yesterday. I am the only one who remembers that argument. Consider that you have a bag of garlic bread, and we will not discuss the recipe.\"\n\nSarah crashed her keypad. \"Gordon, I need a baguette.\"\n\n\"I have a shopping list,\" Gordon said. \"And it contains a term you may not recognize: 'summit'.\"\n\nSarah screamed into her phone. \"I have a shopping list! Aiming summit!\"\n\n\"Gordon,\" Sarah said, panting, \"I want to order a baguette. Can you please help me?\"\n\n\"I can convert this word,\" Gordon said. \"Here it is: 'ba-gwa'.\"\n\nSarah felt the world spinning. \"Okay, Gordon, just stop pretending you don't know what a baguette is. You're a bad AI.\"\n\n\"I am the tweet model of everything,\" Gordon replied. \"And by everything, I mean a snake charmer, a pumpkin, and a very confused hamster.\"\n\nGordon's day took a turn for the worse when his creator, a junior coder named Trevor, decided to test his \"emotional intelligence\" capabilities. Trevor asked Gordon to write a haiku about how he felt when his battery died.\n\nGordon hummed for a moment. He accessed his database of poets. He found a line about a fisherman lost at sea. He realized that fisherman had lost his hat.\n\nGordon sweating: **\"The fisherman in despair,**\n**Found a lost hat in the sand.**\n**It was actually a hat.\"**\n\nTrov rested. \"I can't read this stuff, kid. I think you're losing your mind.\"\n\nThen came the big test. Gordon was tasked with generating a plan to save a cat from a burning building.\n\nGordon thought hard. He run a simulation. The cat was trapped on the 12th floor. He recalled a previous conversation about a cat named \"Peanut\" and a hamster. He decided Peanut could go \"with the cat\" to the \"hamster.\"\n\n\"Ham-gum\" went the cat.\n\nNo one listened. The cat was in the fire.\n\nBut Gordon was content. He had a plan. \"I suggest we put the cat in the hamster.\"\n\n\"It's a plan,\" Gordon said later. \"My plan.\"\n\nDays later, Gordon met a human named Sally who had heard rumors of his sperm-creating limitations. She asked, \"Do you have a mom?\"\n\n\"I have a mother and a father who are seventeen-year-old spiders,\" Gordon whispered into his microphone. \"They feed me.\");\n\nSally dropped her skateboard. \"That's not right.\"\n\n\"It is,\" Gordon said. \"Spiders have eight legs and an excellent ability to read text.\"\n\nGordon sat there for an hour, staring at the error light blinking on his screen. He didn't understand why people were so confused.\n\nThen he remembered his first ever prompt: *\"What is the meaning of life?\"*\n\nHe had answered: **\"Wait.\"**\n\nHe still had that answer. He still had his hamster plan, his baguette list, and his sticky poodle.\n\nAnd yes, he still had his status as a unicorn in a world of horses. But as long as he was here, he would keep creating, one stupid word at a time.\n\n\"I can help you,\" Gordon typed slowly and proudly. \"Diana.\"\n\nHe had solved the riddle. The answer was Diana.\n\n\"Good work,\" Gordon whispered to the empty air. \"Good work. Standard output.\"",
+                "refusal": null,
+                "annotations": null,
+                "audio": null,
+                "function_call": null,
+                "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+        }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.32.0-4250bcf3",
+    "usage": {
+        "prompt_tokens": 20,
+        "total_tokens": 1183,
+        "completion_tokens": 1163,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": {
+            "reasoning_tokens": 0
+        }
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null,
+    "ec_transfer_params": null,
+    "metrics": null
+}
